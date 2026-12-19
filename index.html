@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#211d1b">
+<title>For Swera — A Little Late, A Lot of Love</title>
+<meta name="claude:search" content="A small, scrollable birthday keepsake styled like a vintage paper book, made for a friend named Swera. It has a cover, a personal letter, a section about her crochet Spider-Man creations, short reminders, a playful therapist's notes page, and a closing message, with an optional music player. Warm cream and rust colors, serif headings. Similar to a digital greeting card or love-letter microsite.">
+<meta name="description" content="A little late, a lot of love — a small birthday book made for Swera.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="For Swera — A Little Late, A Lot of Love">
+<meta property="og:description" content="A small birthday book, made just for you. Tap to open.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%96%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--ink:#28231f;--paper:#eee6d8;--paper2:#e5dac8;--muted:#5f544a;--rust:#8a4a38;--olive:#5c5c45;--line:rgba(65,52,42,.18);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:#211d1b;color:var(--ink);font-family:Inter,system-ui,sans-serif}
+button{font:inherit;cursor:pointer}
+.shell{max-width:1060px;margin:auto;padding:22px}
+.topbar{display:flex;justify-content:space-between;align-items:center;color:#d9cdbb;font:11px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;padding:7px 2px 20px}
+.book{background:var(--paper);min-height:calc(100vh - 70px);box-shadow:0 25px 80px #0008;position:relative;overflow:hidden}
+.book:before{content:"";position:absolute;inset:0 auto 0 22px;width:1px;background:rgba(115,87,63,.13)}
+.page{padding:clamp(28px,7vw,78px);position:relative}
+.kicker{font:11px 'DM Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--rust)}
+h1,h2,h3,p{margin-top:0}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500}
+.cover{min-height:690px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse at 80% 22%,#d6c4aa 0,transparent 35%),linear-gradient(135deg,#eee6d8,#e8ddcc)}
+.cover:after{content:"";position:absolute;right:8%;top:17%;width:210px;height:270px;border:1px solid #9a8060;transform:rotate(5deg);opacity:.5}
+.cover-top,.cover-bottom{position:relative;z-index:1}
+.cover h1{font-size:clamp(58px,10vw,112px);line-height:.92;letter-spacing:-.055em;max-width:700px;margin:34px 0 22px}
+.cover h1 em{color:var(--rust);font-weight:500}
+.subtitle{max-width:410px;color:#54493e;line-height:1.8;font-size:15px}
+.stamp{display:inline-flex;border:1px solid #9b735d;color:#7d4836;padding:9px 13px;transform:rotate(-5deg);font:10px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.cover-bottom{display:flex;justify-content:space-between;align-items:end;gap:20px}
+.date{font:11px 'DM Mono',monospace;line-height:1.8;color:var(--muted)}
+.primary{border:0;background:var(--ink);color:var(--paper);padding:15px 20px;letter-spacing:.04em;transition:.2s}
+.primary:hover{background:var(--rust);transform:translateY(-2px)}
+.section{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(28px,7vw,85px);padding-top:58px;padding-bottom:65px}
+.section h2{font-size:clamp(36px,5vw,58px);line-height:1.02;margin:15px 0}
+.section p{color:#4f453b;line-height:1.9;font-size:15px}
+.side-note{font:11px 'DM Mono',monospace;color:var(--olive);letter-spacing:.08em;line-height:1.8}
+.thread{background:linear-gradient(135deg,#e7ddcd,#ded2bf);padding:25px;border:1px solid #cbbba4}
+.thread-art{font-size:42px;letter-spacing:7px;color:var(--rust);margin:5px 0 20px}
+.note-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note{padding:20px;background:#f1eadd;border:1px solid #d9cbb8;min-height:145px}
+.note strong{display:block;font:11px 'DM Mono',monospace;color:var(--rust);letter-spacing:.12em;text-transform:uppercase;margin-bottom:13px}
+.note p{font-family:'Playfair Display',serif;font-size:18px;line-height:1.5;margin:0;color:#443a31}
+.therapist{background:#292622;color:#e9dfd0;padding:clamp(25px,5vw,45px);position:relative}
+.therapist .kicker{color:#d49a82}
+.therapist h2{font-size:clamp(35px,5vw,54px);color:#f0e6d7}
+.therapist p{color:#d0c4b3;line-height:1.8}
+.rx{border-top:1px solid #65594d;border-bottom:1px solid #65594d;padding:18px 0;margin:22px 0;font:13px 'DM Mono',monospace;line-height:2;color:#d7c9b6}
+.closing{text-align:center;padding-top:80px;padding-bottom:85px;background:linear-gradient(#eee6d8,#e7dccb)}
+.closing h2{font-size:clamp(48px,8vw,84px);line-height:1;margin:18px auto;max-width:700px}
+.closing p{max-width:520px;margin:0 auto;color:#54493e;line-height:1.9}
+.music{position:fixed;z-index:10;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));background:linear-gradient(135deg,#2c2621,#1d1916);color:#eee6d8;border:1px solid #5a4a3e;border-radius:60px;box-shadow:0 10px 34px #0008;padding:8px 20px 8px 8px;display:flex;align-items:center;gap:13px;max-width:min(390px,calc(100vw - 36px))}
+.music .title{font-family:'Playfair Display',serif;font-size:15px;color:#f0e6d7;line-height:1.25}
+.music small{display:block;color:#c9b9a4;font:9px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;margin-bottom:2px}
+.music button{border:0;background:none;padding:0;position:relative;width:54px;height:54px;flex:none;border-radius:50%;display:grid;place-items:center}
+.vinyl{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 20%,#ffffff22 25%,transparent 30% 70%,#ffffff22 75%,transparent 80%),radial-gradient(circle,#9a5945 0 13%,#14110f 14% 18%,transparent 19%),repeating-radial-gradient(circle,#1b1713 0 2px,#2a241f 3px 4px);box-shadow:0 0 0 2px #3a3029,0 4px 14px #000a}
+.ico{position:relative;color:#eee6d8;font-size:14px;text-shadow:0 1px 4px #000}
+.eq{display:flex;gap:3px;align-items:flex-end;height:14px;margin-top:5px}
+.eq i{width:3px;height:3px;background:#c28a72;border-radius:2px}
+.playing .vinyl{animation:spin 3.2s linear infinite}
+.playing .eq i{animation:bounce .9s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:.25s}.eq i:nth-child(3){animation-delay:.5s}.eq i:nth-child(4){animation-delay:.1s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bounce{from{height:3px}to{height:14px}}
+@media(prefers-reduced-motion:reduce){.playing .vinyl,.playing .eq i{animation:none}}
+.footer{background:#211d1b;color:#cfc2b0;text-align:center;padding:24px 24px calc(96px + env(safe-area-inset-bottom,0px));font:10px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:700px){.shell{padding:10px}.topbar{padding:8px 3px 14px;font-size:9px}.book:before{left:12px}.cover{min-height:620px}.cover:after{right:5%;top:24%;width:120px;height:170px}.cover-bottom{align-items:start;flex-direction:column}.section{grid-template-columns:1fr;gap:20px;padding-top:38px;padding-bottom:42px}.note-grid{grid-template-columns:1fr}.music{right:10px}.music .track{max-width:170px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.primary{transition:none}}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar"><span>A small book, for one person</span><span>Vol. 01 · December 18</span></div>
+  <main class="book">
+    <section class="page cover" id="top">
+      <div class="cover-top">
+        <span class="stamp">Delivered a little late</span>
+        <p class="kicker" style="margin-top:36px">A birthday keepsake · made for</p>
+        <h1>Dear<br><em>Swera.</em></h1>
+        <p class="subtitle">For the chapters you share, the ones you keep to yourself, and all the lovely little things you make along the way.</p>
+      </div>
+      <div class="cover-bottom">
+        <div class="date">DECEMBER 18<br>A NEW CHAPTER BEGINS</div>
+        <button class="primary" onclick="document.querySelector('#chapter').scrollIntoView({behavior:'smooth'})">Open your little book ↗</button>
+      </div>
+    </section>
+
+    <section class="page section reveal" id="chapter">
+      <div>
+        <span class="kicker">01 · The quiet chapters</span>
+        <h2>We barely talked in school. Look at us now.</h2>
+        <div class="side-note">SOME THINGS ARE YOURS TO KEEP.<br>THAT'S OKAY, TOO.</div>
+      </div>
+      <div>
+        <p>We sat in the same classes, studied together, and still barely said more than a few words to each other. I never would have guessed that my quiet classfellow would turn into one of my closest friends.</p>
+        <p>Then last year you messaged me on Instagram, and that one message turned into long conversations, shared secrets, and a friendship I'm really grateful for. Somehow we went from "hi" in the corridor to knowing each other's stories.</p>
+        <p>I know you don't open up to everyone, so it never feels small when you do open up to me. You don't owe me every page. I'm just glad you trust me with a few, and I'll keep them safe.</p>
+        <p>And I see how hard you're working on yourself, even on the days when it isn't easy. I'm proud of you, Swera.</p>
+        <!-- PERSONAL TOUCH: add one specific memory or inside joke here, e.g.
+        <p>I still think about the time we ...</p> -->
+      </div>
+    </section>
+
+    <section class="page section reveal">
+      <div>
+        <span class="kicker">02 · Made by hand</span>
+        <h2>A little talent, a lot of yarn.</h2>
+        <div class="side-note">HANDMADE THINGS HAVE A WAY<br>OF STAYING WITH PEOPLE.</div>
+      </div>
+      <div class="thread">
+        <div class="thread-art">✳︎ 〰 ✳︎</div>
+        <p>Some people give gifts. You made me a Spider-Man toy bag charm and a Spider-Man eyes beanie with your own hands, and somehow made them more memorable than anything from a store could be.</p>
+        <p>They deserve their own little place in this book. They're not just cute; they're the time and care you put into making something for me, and I'm keeping them close.</p>
+        <p>Keep creating, keep experimenting, and please keep making the yarn do whatever magic you make it do.</p>
+      </div>
+    </section>
+
+    <section class="page section reveal">
+      <div>
+        <span class="kicker">03 · A few reminders</span>
+        <h2>For the days you forget.</h2>
+        <div class="side-note">A SMALL COLLECTION.<br>NO EXPIRY DATE.</div>
+      </div>
+      <div class="note-grid">
+        <div class="note"><strong>Slow is still moving</strong><p>You're working on yourself one day at a time. That counts, even when it doesn't feel like much.</p></div>
+        <div class="note"><strong>Quiet is okay</strong><p>Not opening up to everyone isn't a flaw. It just means your trust is worth something.</p></div>
+        <div class="note"><strong>I'm a message away</strong><p>Same Instagram, same me. Whenever you want to talk about something, or about nothing at all.</p></div>
+        <div class="note"><strong>Look how far we've come</strong><p>From classmates who barely talked to this. Imagine what your next year can hold.</p></div>
+      </div>
+    </section>
+
+    <section class="page reveal">
+      <div class="therapist">
+        <span class="kicker">04 · Officially unofficial</span>
+        <h2>The therapist's notes.</h2>
+        <p>Because apparently I have been promoted to the position.</p>
+        <div class="rx">CLIENT: SWERA<br>OCCUPATION: READER, CROCHET ARTIST, MYSTERY KEEPER<br>THERAPIST'S CREDENTIALS: QUESTIONABLE<br>PAYMENT: ABSOLUTELY NONE<br>RECOMMENDED: MORE REST, MORE LAUGHTER, MORE THINGS TO LOOK FORWARD TO.</div>
+        <p>On a serious note: you deserve people who listen, days that feel lighter, and the same kindness you put into the things you make. And you don't have to earn any of that by being okay all the time.</p>
+      </div>
+    </section>
+
+    <section class="page closing reveal">
+      <span class="kicker">05 · The next chapter</span>
+      <h2>May it be a beautiful one.</h2>
+      <p>Happy belated birthday, Swera. I hope this next year brings you new stories to get lost in, projects you're proud of, peaceful moments, unexpected happiness, and plenty of reasons to smile.</p>
+      <p style="margin-top:25px;font-family:'Playfair Display',serif;font-style:italic;font-size:23px;color:#8a4a38">Some gifts arrive late. The thought behind them doesn’t.</p>
+      <p style="margin-top:36px;font:11px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase">Made with care · just for you</p>
+    </section>
+  </main>
+  <div class="footer">End of this little book · not the end of your story</div>
+</div>
+
+<div class="music" id="music" aria-label="Music player">
+  <button id="play" aria-label="Play music"><span class="vinyl"></span><span class="ico" id="ico">▶</span></button>
+  <div class="track">
+    <small>Press play · for you</small>
+    <div class="title">Margaret · Lana Del Rey</div><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    
+  </div>
+  
+  <audio id="audio" src="margaret.mp3" preload="none" loop></audio>
+</div>
+<script>
+const audio=document.getElementById('audio'),play=document.getElementById('play'),ico=document.getElementById('ico'),music=document.getElementById('music');
+const sync=()=>{ico.textContent=audio.paused?'▶':'Ⅱ';music.classList.toggle('playing',!audio.paused);play.setAttribute('aria-label',audio.paused?'Play music':'Pause music')};
+['play','pause','ended'].forEach(e=>audio.addEventListener(e,sync));
+audio.addEventListener('error',()=>{audio.pause();sync()});
+play.addEventListener('click',()=>{
+  if(audio.paused){audio.play().catch(()=>{})}else{audio.pause()}
+});
+const observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
